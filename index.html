@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Encomendas - Condomínio</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="description" content="Sistema de controle de encomendas para condomínios">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlNpc3RlbWEgZGUgRW5jb21lbmRhcyIsCiAgInNob3J0X25hbWUiOiAiRW5jb21lbmRhcyIsCiAgImRlc2NyaXB0aW9uIjogIlNpc3RlbWEgZGUgY29udHJvbGUgZGUgZW5jb21lbmRhcyBwYXJhIGNvbmRvbcOtbmlvcyIsCiAgInN0YXJ0X3VybCI6ICIvIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZmZmZmZmIiwKICAidGhlbWVfY29sb3IiOiAiIzRGNDZFNSIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjNhV1IwYUQwaU1qUTBJaUJvWldsbmFIUTlJakkwTkNJZ2RtbGxkMEp2ZUQwaU1DQXdJakkwTkNBeU5EUWlJR1pwYkd3OUlpTTBSalEyUlRVaVBnbzhaM0psWVhRZ2MzUnliMnRsUFNKamRYSnlaVzUwUTI5c2IzSWlJSE4wY205clpTMXNhVzVsWTJGd1BTSnliM1Z1WkNJZ2MzUnliMnRsTFdwdmFXNDlJbkp2ZFc1a0lpQmplRDBpTVRJeUxqVWlJR040UFNJeE1qSXVOU0lnY25rOUlqUWlMejRLUEhCaGRHZ2daRDBpVFRFeU1TNDVJREkzTGpWMklEVXVOV2d0TWpZdU5UVmhjeTB3TFRrZ01TNDBOUzAwTGpGMklEVXROakJ6TFRRdU5EWXRNU0EzTFRrZ09TNDBMVGMwTERBZ01UWXVORFF1TmpkaU1qRWdNakZoTVRBNE1TNHhPVWd3WW1GdGMySjJNV3czTGpRdE55QTJTekVpTHo0OFltbHVZWEo1SUdkcFpIUTlJbWhrTWlJZ1ptbHNiRDBpSXpWRk5EY3pRaUl2UGdvOEwzTjJaejQ9IiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUIzYVdSMGFEMGlOVEV5SWlCb1pXbG5hSFE5SWpVeE1pSWdkbWxsZDBKdmVEMGlNQ0F3SURV1E1pQTFNVElpSUdacGJHdzlJaU0wUmpRMlJUVWlQZ29iNUJuY21WaGRDQnpkSEp2YTJVOUltTjFjbkpsYm5SRGIyeHZjaUlnYzNSeWIydGxMV3hwYm1WallYQTlJbkp2ZFc1a0lpQnpkSEp2YTJVdGFtOXBiajBpY205MWJtUWlJR040UFNJeU5UWWlJR040UFNJeU5UWWlJSEo1UFNJeE5pSTFOUmMzaUF2UGdvOGNHRjBhQ0JrUFNKTk1qVTJJRFl6TGpaMGpRa1UzYWtGTFV6VXROVGt3YXpFd01UVXRNekpqTVM0eU15NDNkVmt2YTJwcGJHOGdkakkwaWdraTQNS2hpOThVM05sZGpjdGRUQXlibmRyTnpRNU5UYXdkbVZyZEc5ekNVTmlNVFJTY3pjdkxqRmNQNlczWnJJQ01uQmdJMDUyTFhKbGRtVnVRWEJUZGk0OGFXNWpiRDBpY1hWaGVYQXRjR1YwT1Q1Uk5ESTNMRUdqWURNblU5SURNek16SWdSalE0SWlCdGRHVjBaMk51ZVUySTJkMnB1UmdUblptRTE1dFMwUTVNeTVLSXlBOEwyTnBjbU5zWlQ0OEwzTjJaejQ9IiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        .install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4F46E5;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10B981;
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .camera-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .capture-button {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #DC2626;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .capture-button:hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Install Prompt -->
+    <div id="install-prompt" class="install-prompt">
+        <button onclick="installPWA()" class="mr-4"> Instalar App</button>
+        <button onclick="hideInstallPrompt()" class="opacity-75"></button>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+    
+    <div class="container mx-auto px-4 py-6 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center mb-4">
+                <i data-lucide="package" class="w-12 h-12 text-indigo-600 mr-3"></i>
+                <h1 class="text-3xl font-bold text-gray-800">Sistema de Encomendas</h1>
+            </div>
+            <p class="text-gray-600">Controle de encomendas da portaria</p>
+            
+            <!-- Notification Status -->
+            <div class="mt-4">
+                <button id="notification-btn" onclick="requestNotificationPermission()" 
+                        class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition-colors">
+                     Ativar Notificações
+                </button>
+                <span id="notification-status" class="ml-2 text-sm text-gray-600"></span>
+            </div>
+        </div>
+
+        <!-- User Type Selection -->
+        <div id="user-type-selection" class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 text-center">Selecione seu perfil:</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <button onclick="setUserType('portaria')" 
+                        class="p-6 border-2 border-gray-200 rounded-lg hover:border-indigo-500 hover:bg-indigo-50 transition-all">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-indigo-600 mx-auto mb-2"></i>
+                    <h3 class="font-semibold">Portaria</h3>
+                    <p class="text-sm text-gray-600">Registrar encomendas</p>
+                </button>
+                <button onclick="setUserType('morador')" 
+                        class="p-6 border-2 border-gray-200 rounded-lg hover:border-indigo-500 hover:bg-indigo-50 transition-all">
+                    <i data-lucide="home" class="w-8 h-8 text-indigo-600 mx-auto mb-2"></i>
+                    <h3 class="font-semibold">Morador</h3>
+                    <p class="text-sm text-gray-600">Ver suas encomendas</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Portaria Interface -->
+        <div id="portaria-interface" class="hidden">
+            <!-- Tabs -->
+            <div class="flex bg-white rounded-lg shadow-sm mb-6 overflow-hidden">
+                <button id="register-tab" onclick="switchTab('register')" 
+                        class="flex-1 py-3 px-4 font-medium transition-colors bg-indigo-600 text-white">
+                    <i data-lucide="package" class="w-5 h-5 inline mr-2"></i>
+                    Registrar
+                </button>
+                <button id="list-tab" onclick="switchTab('list')" 
+                        class="flex-1 py-3 px-4 font-medium transition-colors text-gray-600 hover:bg-gray-50">
+                    <i data-lucide="search" class="w-5 h-5 inline mr-2"></i>
+                    Lista (<span id="package-count">0</span>)
+                </button>
+            </div>
+
+            <!-- Register Tab -->
+            <div id="register-content" class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center">
+                    <i data-lucide="package" class="w-6 h-6 mr-2 text-indigo-600"></i>
+                    Registrar Nova Encomenda
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Form Fields -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i data-lucide="user" class="w-4 h-4 inline mr-1"></i>
+                                Destinatário *
+                            </label>
+                            <input type="text" id="recipient" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                   placeholder="Nome do morador">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Apartamento *
+                            </label>
+                            <input type="text" id="apartment" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                   placeholder="Ex: Apto 101, Bloco A">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Remetente *
+                            </label>
+                            <input type="text" id="sender" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                   placeholder="Correios, Amazon, etc.">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Descrição
+                            </label>
+                            <textarea id="description" 
+                                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                      rows="3"
+                                      placeholder="Tipo de encomenda, tamanho, observações..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Camera Section -->
+                    <div class="space-y-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i data-lucide="camera" class="w-4 h-4 inline mr-1"></i>
+                            Foto da Encomenda
+                        </label>
+
+                        <div id="camera-section" class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                            <div id="camera-placeholder">
+                                <i data-lucide="camera" class="w-12 h-12 text-gray-400 mx-auto mb-2"></i>
+                                <button onclick="startCamera()" 
+                                        class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                                    Abrir Câmera
+                                </button>
+                            </div>
+
+                            <div id="camera-container" class="camera-container hidden">
+                                <video id="video" autoplay playsinline class="w-full max-w-sm mx-auto"></video>
+                                <button id="capture-btn" class="capture-button">
+                                    <i data-lucide="camera" class="w-6 h-6 text-white"></i>
+                                </button>
+                                <div class="mt-4">
+                                    <button onclick="stopCamera()" 
+                                            class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                                        Cancelar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="photo-preview" class="hidden">
+                                <img id="preview-img" class="w-full max-w-sm mx-auto rounded-lg mb-4">
+                                <button onclick="removePhoto()" 
+                                        class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                                    <i data-lucide="x-circle" class="w-4 h-4 inline mr-1"></i>
+                                    Remover Foto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button onclick="registerPackage()" 
+                            class="bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 transition-colors font-medium flex items-center">
+                        <i data-lucide="package" class="w-5 h-5 mr-2"></i>
+                        Registrar Encomenda
+                    </button>
+                </div>
+            </div>
+
+            <!-- List Tab -->
+            <div id="list-content" class="bg-white rounded-xl shadow-lg p-6 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="search" class="w-6 h-6 mr-2 text-indigo-600"></i>
+                        Encomendas Registradas
+                    </h2>
+                    <div class="relative">
+                        <i data-lucide="search" class="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="search-input" onkeyup="filterPackages()" 
+                               class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                               placeholder="Buscar por morador, apto ou remetente">
+                    </div>
+                </div>
+                <div id="packages-list" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <!-- Morador Interface -->
+        <div id="morador-interface" class="hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Configuração do Apartamento</h2>
+                <div class="flex gap-4">
+                    <input type="text" id="morador-apartment" 
+                           class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                           placeholder="Digite seu apartamento (ex: 101, Bloco A)">
+                    <button onclick="saveApartment()" 
+                            class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Salvar
+                    </button>
+                </div>
+                <p class="text-sm text-gray-600 mt-2">
+                    Configure seu apartamento para receber notificações das suas encomendas.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center">
+                    <i data-lucide="home" class="w-6 h-6 mr-2 text-indigo-600"></i>
+                    Suas Encomendas
+                </h2>
+                <div id="morador-packages-list" class="space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="canvas" class="hidden"></canvas>
+
+    <script>
+        // Global variables
+        let packages = JSON.parse(localStorage.getItem('packages') || '[]');
+        let currentPhoto = null;
+        let userType = null;
+        let moradorApartment = localStorage.getItem('moradorApartment') || '';
+        let deferredPrompt;
+        
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:application/javascript;base64,Ly8gU2VydmljZSBXb3JrZXIgZm9yIFBXQQpjb25zdCBDQUNIRV9OQU1FID0gJ3BhY2thZ2UtcmVnaXN0cnktdjEnOwpjb25zdCB1cmxzVG9DYWNoZSA9IFsnLyddOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgKGV2ZW50KSA9PiB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEVfTkFNRSkudGhlbigoY2FjaGUpID0+IHsKICAgICAgcmV0dXJuIGNhY2hlLmFkZEFsbCh1cmxzVG9DYWNoZSk7CiAgICB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIChldmVudCkgPT4gewogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oKHJlc3BvbnNlKSA9PiB7CiAgICAgIHJldHVybiByZXNwb25zZSB8fCBmZXRjaChldmVudC5yZXF1ZXN0KTsKICAgIH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ25vdGlmaWNhdGlvbmNsaWNrJywgKGV2ZW50KSA9PiB7CiAgZXZlbnQubm90aWZpY2F0aW9uLmNsb3NlKCk7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2xpZW50cy5vcGVuV2luZG93KCcvJykKICApOwp9KTs=')
+                .then(() => console.log('Service Worker registrado'))
+                .catch(err => console.log('Erro no Service Worker:', err));
+        }
+        
+        // PWA Install Prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('install-prompt').style.display = 'block';
+        });
+        
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('PWA instalado');
+                    }
+                    deferredPrompt = null;
+                    hideInstallPrompt();
+                });
+            }
+        }
+        
+        function hideInstallPrompt() {
+            document.getElementById('install-prompt').style.display = 'none';
+        }
+        
+        // Notification Functions
+        async function requestNotificationPermission() {
+            const btn = document.getElementById('notification-btn');
+            const status = document.getElementById('notification-status');
+            
+            if (!('Notification' in window)) {
+                status.textContent = 'Notificações não suportadas';
+                return;
+            }
+            
+            const permission = await Notification.requestPermission();
+            
+            switch(permission) {
+                case 'granted':
+                    btn.textContent = ' Notificações Ativadas';
+                    btn.className = 'bg-green-500 text-white px-4 py-2 rounded-lg cursor-default';
+                    btn.onclick = null;
+                    status.textContent = ' Ativo';
+                    break;
+                case 'denied':
+                    status.textContent = ' Bloqueado';
+                    break;
+                case 'default':
+                    status.textContent = ' Aguardando';
+                    break;
+            }
+        }
+        
+        function sendPushNotification(packageData) {
+            if (Notification.permission === 'granted') {
+                const options = {
+                    body: `Encomenda de ${packageData.sender} para ${packageData.recipient} - ${packageData.apartment}`,
+                    icon: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQ0IiBoZWlnaHQ9IjI0NCIgdmlld0JveD0iMCAwIDI0NCAyNDQiIGZpbGw9IiM0RjQ2RTUiPgo8Z3JlYXQgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWpvaW49InJvdW5kIiBjeD0iMTIyLjUiIGN5PSIxMjIuNSIgcnk9IjQiLz4KPHA+PC9wYXRoPgo8L3N2Zz4=',
+                    badge: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQ0IiBoZWlnaHQ9IjI0NCIgdmlld0JveD0iMCAwIDI0NCAyNDQiIGZpbGw9IiM0RjQ2RTUiPgo8Z3JlYXQgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWpvaW49InJvdW5kIiBjeD0iMTIyLjUiIGN5PSIxMjIuNSIgcnk9IjQiLz4KPHA+PC9wYXRoPgo8L3N2Zz4=',
+                    tag: packageData.id,
+                    requireInteraction: true
+                };
+                
+                new Notification(' Nova Encomenda Recebida!', options);
+                showToast('Notificação enviada!', 'success');
+            }
+        }
+        
+        function showToast(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <span class="mr-2">${type === 'success' ? '' : ''}</span>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.getElementById('notification-container').appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // User Type Management
+        function setUserType(type) {
+            userType = type;
+            document.getElementById('user-type-selection').style.display = 'none';
+            
+            if (type === 'portaria') {
+                document.getElementById('portaria-interface').classList.remove('hidden');
+                updatePackagesList();
+            } else {
+                document.getElementById('morador-interface').classList.remove('hidden');
+                if (moradorApartment) {
+                    document.getElementById('morador-apartment').value = moradorApartment;
+                }
+                updateMoradorPackages();
+            }
+        }
+        
+        function saveApartment() {
+            const apartment = document.getElementById('morador-apartment').value.trim();
+            if (apartment) {
+                moradorApartment = apartment;
+                localStorage.setItem('moradorApartment', apartment);
+                showToast('Apartamento salvo com sucesso!');
+                updateMoradorPackages();
+            } else {
+                showToast('Digite um apartamento válido', 'error');
+            }
+        }
+        
+        // Tab Management
+        function switchTab(tab) {
+            if (tab === 'register') {
+                document.getElementById('register-tab').className = 'flex-1 py-3 px-4 font-medium transition-colors bg-indigo-600 text-white';
+                document.getElementById('list-tab').className = 'flex-1 py-3 px-4 font-medium transition-colors text-gray-600 hover:bg-gray-50';
+                document.getElementById('register-content').classList.remove('hidden');
+                document.getElementById('list-content').classList.add('hidden');
+            } else {
+                document.getElementById('register-tab').className = 'flex-1 py-3 px-4 font-medium transition-colors text-gray-600 hover:bg-gray-50';
+                document.getElementById('list-tab').className = 'flex-1 py-3 px-4 font-medium transition-colors bg-indigo-600 text-white';
+                document.getElementById('register-content').classList.add('hidden');
+                document.getElementById('list-content').classList.remove('hidden');
+                updatePackagesList();
+            }
+        }
+        
+        // Camera Functions
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: 'environment' } 
+                });
+                
+                const video = document.getElementById('video');
+                video.srcObject = stream;
+                
+                document.getElementById('camera-placeholder').classList.add('hidden');
+                document.getElementById('camera-container').classList.remove('hidden');
+                
+                document.getElementById('capture-btn').onclick = capturePhoto;
+            } catch (err) {
+                showToast('Erro ao acessar a câmera. Verifique as permissões.', 'error');
+            }
+        }
+        
+        function stopCamera() {
+            const video = document.getElementById('video');
+            if (video.srcObject) {
+                const tracks = video.srcObject.getTracks();
+                tracks.forEach(track => track.stop());
+                video.srcObject = null;
+            }
+            
+            document.getElementById('camera-container').classList.add('hidden');
+            document.getElementById('camera-placeholder').classList.remove('hidden');
+        }
+        
+        function capturePhoto() {
+            const video = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0);
+            
+            canvas.toBlob((blob) => {
+                currentPhoto = blob;
+                const url = URL.createObjectURL(blob);
+                
+                document.getElementById('preview-img').src = url;
+                document.getElementById('camera-container').classList.add('hidden');
+                document.getElementById('photo-preview').classList.remove('hidden');
+                
+                stopCamera();
+            }, 'image/jpeg', 0.8);
+        }
+        
+        function removePhoto() {
+            currentPhoto = null;
+            document.getElementById('photo-preview').classList.add('hidden');
+            document.getElementById('camera-placeholder').classList.remove('hidden');
+        }
+        
+        // Package Management
+        function registerPackage() {
+            const recipient = document.getElementById('recipient').value.trim();
+            const apartment = document.getElementById('apartment').value.trim();
+            const sender = document.getElementById('sender').value.trim();
+            const description = document.getElementById('description').value.trim();
+            
+            if (!recipient || !apartment || !sender) {
+                showToast('Preencha todos os campos obrigatórios', 'error');
+                return;
+            }
+            
+            const newPackage = {
+                id: Date.now(),
+                recipient,
+                apartment,
+                sender,
+                description,
+                photo: currentPhoto ? URL.createObjectURL(currentPhoto) : null,
+                timestamp: new Date(),
+                status: 'pendente',
+                notified: false
+            };
+            
+            packages.unshift(newPackage);
+            localStorage.setItem('packages', JSON.stringify(packages));
+            
+            // Send notification
+            sendPushNotification(newPackage);
+            
+            // Clear form
+            document.getElementById('recipient').value = '';
+            document.getElementById('apartment').value = '';
+            document.getElementById('sender').value = '';
+            document.getElementById('description').value = '';
+            removePhoto();
+            
+            updatePackageCount();
+            showToast('Encomenda registrada com sucesso!');
+        }
+        
+        function sendNotification(packageId) {
+            const pkg = packages.find(p => p.id === packageId);
+            if (pkg) {
+                pkg.notified = true;
+                pkg.status = 'notificado';
+                localStorage.setItem('packages', JSON.stringify(packages));
+                
+                // Send real push notification
+                sendPushNotification(pkg);
+                
+                updatePackagesList();
+                updateMoradorPackages();
+            }
+        }
+        
+        function markAsDelivered(packageId) {
+            const pkg = packages.find(p => p.id === packageId);
+            if (pkg) {
+                pkg.status = 'entregue';
+                pkg.deliveredAt = new Date();
+                localStorage.setItem('packages', JSON.stringify(packages));
+                
+                updatePackagesList();
+                updateMoradorPackages();
+                showToast('Encomenda marcada como entregue!');
+            }
+        }
+        
+        function getStatusColor(status) {
+            switch (status) {
+                case 'pendente': return 'text-yellow-700 bg-yellow-100';
+                case 'notificado': return 'text-blue-700 bg-blue-100';
+                case 'entregue': return 'text-green-700 bg-green-100';
+                default: return 'text-gray-700 bg-gray-100';
+            }
+        }
+        
+        function getStatusIcon(status) {
+            switch (status) {
+                case 'pendente': return 'clock';
+                case 'notificado': return 'bell';
+                case 'entregue': return 'check-circle';
+                default: return 'package';
+            }
+        }
+        
+        function updatePackageCount() {
+            document.getElementById('package-count').textContent = packages.length;
+        }
+        
+        function updatePackagesList() {
+            const listElement = document.getElementById('packages-list');
+            
+            if (packages.length === 0) {
+                listElement.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <i data-lucide="package" class="w-16 h-16 mx-auto mb-4 text-gray-300"></i>
+                        <p class="text-lg">Nenhuma encomenda registrada</p>
+                    </div>
+                `;
+            } else {
+                listElement.innerHTML = packages.map(pkg => `
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-2">
+                                    <h3 class="text-lg font-semibold text-gray-800 mr-3">${pkg.recipient}</h3>
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium flex items-center ${getStatusColor(pkg.status)}">
+                                        <i data-lucide="${getStatusIcon(pkg.status)}" class="w-4 h-4 mr-1"></i>
+                                        ${pkg.status.toUpperCase()}
+                                    </span>
+                                </div>
+                                <div class="text-gray-600 space-y-1">
+                                    <p><strong>Apartamento:</strong> ${pkg.apartment}</p>
+                                    <p><strong>Remetente:</strong> ${pkg.sender}</p>
+                                    ${pkg.description ? `<p><strong>Descrição:</strong> ${pkg.description}</p>` : ''}
+                                    <p><strong>Recebido em:</strong> ${new Date(pkg.timestamp).toLocaleString('pt-BR')}</p>
+                                    ${pkg.deliveredAt ? `<p><strong>Entregue em:</strong> ${new Date(pkg.deliveredAt).toLocaleString('pt-BR')}</p>` : ''}
+                                </div>
+                            </div>
+                            ${pkg.photo ? `<img src="${pkg.photo}" alt="Encomenda" class="w-20 h-20 object-cover rounded-lg ml-4">` : ''}
+                        </div>
+                        
+                        <div class="flex gap-2 pt-3 border-t border-gray-100">
+                            ${pkg.status === 'pendente' ? `
+                                <button onclick="sendNotification(${pkg.id})" 
+                                        class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center">
+                                    <i data-lucide="send" class="w-4 h-4 mr-1"></i>
+                                    Notificar
+                                </button>
+                            ` : ''}
+                            ${(pkg.status === 'notificado' || pkg.status === 'pendente') ? `
+                                <button onclick="markAsDelivered(${pkg.id})" 
+                                        class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center">
+                                    <i data-lucide="check-circle" class="w-4 h-4 mr-1"></i>
+                                    Marcar como Entregue
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            lucide.createIcons();
+        }
+        
+        function updateMoradorPackages() {
+            if (!moradorApartment) {
+                document.getElementById('morador-packages-list').innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i data-lucide="home" class="w-12 h-12 mx-auto mb-4 text-gray-300"></i>
+                        <p>Configure seu apartamento para ver suas encomendas</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+            
+            const moradorPackages = packages.filter(pkg => 
+                pkg.apartment.toLowerCase().includes(moradorApartment.toLowerCase()) ||
+                pkg.recipient.toLowerCase().includes(moradorApartment.toLowerCase())
+            );
+            
+            const listElement = document.getElementById('morador-packages-list');
+            
+            if (moradorPackages.length === 0) {
+                listElement.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i data-lucide="package" class="w-12 h-12 mx-auto mb-4 text-gray-300"></i>
+                        <p>Nenhuma encomenda encontrada para ${moradorApartment}</p>
+                    </div>
+                `;
+            } else {
+                listElement.innerHTML = moradorPackages.map(pkg => `
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-2">
+                                    <h3 class="text-lg font-semibold text-gray-800 mr-3">${pkg.recipient}</h3>
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium flex items-center ${getStatusColor(pkg.status)}">
+                                        <i data-lucide="${getStatusIcon(pkg.status)}" class="w-4 h-4 mr-1"></i>
+                                        ${pkg.status.toUpperCase()}
+                                    </span>
+                                </div>
+                                <div class="text-gray-600 space-y-1">
+                                    <p><strong>Remetente:</strong> ${pkg.sender}</p>
+                                    ${pkg.description ? `<p><strong>Descrição:</strong> ${pkg.description}</p>` : ''}
+                                    <p><strong>Recebido em:</strong> ${new Date(pkg.timestamp).toLocaleString('pt-BR')}</p>
+                                    ${pkg.deliveredAt ? `<p><strong>Entregue em:</strong> ${new Date(pkg.deliveredAt).toLocaleString('pt-BR')}</p>` : ''}
+                                    ${pkg.status === 'pendente' ? '<p class="text-amber-600 font-medium"> Aguardando retirada na portaria</p>' : ''}
+                                    ${pkg.status === 'notificado' ? '<p class="text-blue-600 font-medium"> Você foi notificado - retire na portaria</p>' : ''}
+                                    ${pkg.status === 'entregue' ? '<p class="text-green-600 font-medium"> Encomenda entregue</p>' : ''}
+                                </div>
+                            </div>
+                            ${pkg.photo ? `<img src="${pkg.photo}" alt="Encomenda" class="w-20 h-20 object-cover rounded-lg ml-4">` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            lucide.createIcons();
+        }
+        
+        function filterPackages() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const filteredPackages = packages.filter(pkg => 
+                pkg.recipient.toLowerCase().includes(searchTerm) ||
+                pkg.apartment.toLowerCase().includes(searchTerm) ||
+                pkg.sender.toLowerCase().includes(searchTerm)
+            );
+            
+            const listElement = document.getElementById('packages-list');
+            
+            if (filteredPackages.length === 0) {
+                listElement.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i data-lucide="search" class="w-12 h-12 mx-auto mb-4 text-gray-300"></i>
+                        <p>Nenhuma encomenda encontrada para "${searchTerm}"</p>
+                    </div>
+                `;
+            } else {
+                listElement.innerHTML = filteredPackages.map(pkg => `
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-2">
+                                    <h3 class="text-lg font-semibold text-gray-800 mr-3">${pkg.recipient}</h3>
+                                    <span class="px-3 py-1 rounded-full text-sm font-medium flex items-center ${getStatusColor(pkg.status)}">
+                                        <i data-lucide="${getStatusIcon(pkg.status)}" class="w-4 h-4 mr-1"></i>
+                                        ${pkg.status.toUpperCase()}
+                                    </span>
+                                </div>
+                                <div class="text-gray-600 space-y-1">
+                                    <p><strong>Apartamento:</strong> ${pkg.apartment}</p>
+                                    <p><strong>Remetente:</strong> ${pkg.sender}</p>
+                                    ${pkg.description ? `<p><strong>Descrição:</strong> ${pkg.description}</p>` : ''}
+                                    <p><strong>Recebido em:</strong> ${new Date(pkg.timestamp).toLocaleString('pt-BR')}</p>
+                                    ${pkg.deliveredAt ? `<p><strong>Entregue em:</strong> ${new Date(pkg.deliveredAt).toLocaleString('pt-BR')}</p>` : ''}
+                                </div>
+                            </div>
+                            ${pkg.photo ? `<img src="${pkg.photo}" alt="Encomenda" class="w-20 h-20 object-cover rounded-lg ml-4">` : ''}
+                        </div>
+                        
+                        <div class="flex gap-2 pt-3 border-t border-gray-100">
+                            ${pkg.status === 'pendente' ? `
+                                <button onclick="sendNotification(${pkg.id})" 
+                                        class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center">
+                                    <i data-lucide="send" class="w-4 h-4 mr-1"></i>
+                                    Notificar
+                                </button>
+                            ` : ''}
+                            ${(pkg.status === 'notificado' || pkg.status === 'pendente') ? `
+                                <button onclick="markAsDelivered(${pkg.id})" 
+                                        class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center">
+                                    <i data-lucide="check-circle" class="w-4 h-4 mr-1"></i>
+                                    Marcar como Entregue
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            lucide.createIcons();
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePackageCount();
+            lucide.createIcons();
+            
+            // Check notification permission on load
+            if ('Notification' in window) {
+                const btn = document.getElementById('notification-btn');
+                const status = document.getElementById('notification-status');
+                
+                switch(Notification.permission) {
+                    case 'granted':
+                        btn.textContent = ' Notificações Ativadas';
+                        btn.className = 'bg-green-500 text-white px-4 py-2 rounded-lg cursor-default';
+                        btn.onclick = null;
+                        status.textContent = ' Ativo';
+                        break;
+                    case 'denied':
+                        status.textContent = ' Bloqueado';
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
